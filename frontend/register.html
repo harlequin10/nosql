@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Student</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center">Student Registration</h2>
+
+        <div class="card p-4 mx-auto" style="max-width:400px;">
+            <input id="name" class="form-control mb-2" placeholder="Full Name">
+            <input id="email" class="form-control mb-2" placeholder="Email (@msugensan.edu.ph)">
+            <input id="password" type="password" class="form-control mb-2" placeholder="Password">
+            <button class="btn btn-success w-100" onclick="register()">Register</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        async function register() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!email.endsWith("@msugensan.edu.ph")) {
+                alert("Only MSU Gensan students can register!");
+                return;
+            }
+
+            const res = await api("/users/register", "POST", {
+                full_name: name,
+                email,
+                password,
+                role: "student"
+            });
+
+            if (res.id) {
+                alert("Registered successfully!");
+                window.location.href = "login.html";
+            } else {
+                alert("Registration failed: " + (res.error || JSON.stringify(res)));
+            }
+        }
+    </script>
+</body>
+</html>
